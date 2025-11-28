@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - MONGODB_URI=mongodb://mongo:27017/auth-boilerplate
+      - MAIL_HOST=mailhog
+      - MAIL_PORT=1025
+      - FRONTEND_URL=http://localhost:5173
+      - MOBILE_DEEP_LINK_SCHEME=myapp
+    depends_on:
+      - mongo
+      - mailhog
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm run start:dev
+
+  mongo:
+    image: mongo:6.0
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  mailhog:
+    image: mailhog/mailhog
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
+volumes:
+  mongo_data:
